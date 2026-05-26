@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conditionnel & Subjonctif — CPGE Anglais</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f5f2eb;--bg2:#edeae0;--ink:#1a1814;--ink2:#4a4640;--ink3:#8a8480;
+    --accent:#c8411a;--accent2:#e8631e;--gold:#b8890a;--green:#2a7a4a;
+    --blue:#1a4a8a;--purple:#6a3a8a;--teal:#1a7a6a;--orange:#c87010;
+    --card:#faf8f4;--border:#d8d4ca;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.65}
+
+  nav{background:var(--ink);padding:0 2rem;display:flex;align-items:center;gap:2rem;height:52px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  nav .logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--accent2);white-space:nowrap}
+  nav .nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+  nav .nav-links::-webkit-scrollbar{display:none}
+  nav a.nav-link{color:#c8c4bc;text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:0 .9rem;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+  nav a.nav-link:hover{color:#fff;border-bottom-color:var(--accent2)}
+  nav a.nav-link.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+
+  .hero{background:var(--ink);color:#f5f2eb;padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,65,26,.04) 40px,rgba(200,65,26,.04) 41px)}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.5rem;position:relative}
+  .hero h1 em{font-style:italic;color:var(--accent2)}
+  .hero p{max-width:650px;margin:0 auto;color:#a8a49c;font-size:.95rem;position:relative}
+  .hero .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:2px;margin-bottom:1rem;position:relative}
+
+  .progress-bar{background:var(--bg2);padding:1rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--ink3)}
+  .progress-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .5s ease;width:0%}
+  .progress-label{font-weight:600;color:var(--accent);min-width:3rem;text-align:right}
+
+  .container{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+
+  .module-tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+  .module-tab{padding:.5rem 1.2rem;border:2px solid var(--border);background:var(--card);border-radius:4px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--ink2);transition:all .2s}
+  .module-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .module-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .module-panel{display:none}
+  .module-panel.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .section-header{margin-bottom:1.5rem}
+  .section-header .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+  .section-header h2{font-family:'DM Serif Display',serif;font-size:1.8rem;line-height:1.2}
+  .section-header p{color:var(--ink2);margin-top:.5rem;font-size:.93rem}
+
+  .explain-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;padding:1.4rem 1.6rem;margin-bottom:1.2rem}
+  .explain-card.blue{border-left-color:var(--blue)}
+  .explain-card.green{border-left-color:var(--green)}
+  .explain-card.purple{border-left-color:var(--purple)}
+  .explain-card.orange{border-left-color:var(--orange)}
+  .explain-card.teal{border-left-color:var(--teal)}
+  .explain-card h3{font-family:'DM Serif Display',serif;font-size:1.15rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+  .explain-card h3 .num{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-family:'DM Sans',sans-serif;font-weight:700;flex-shrink:0;color:#fff}
+  .num.red{background:var(--accent)}.num.blue{background:var(--blue)}.num.green{background:var(--green)}.num.purple{background:var(--purple)}.num.orange{background:var(--orange)}.num.teal{background:var(--teal)}
+  .explain-card p{color:var(--ink2);font-size:.92rem;margin-top:.4rem}
+  .explain-card .ex{margin-top:.8rem;font-size:.91rem;color:var(--ink2);line-height:1.8}
+  .explain-card .ex em{color:var(--ink3);font-style:italic}
+  .explain-card .ex strong{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.87rem}
+
+  /* BIG TYPE CARDS */
+  .type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:1.2rem 0 1.8rem}
+  .type-card{border-radius:8px;padding:1.2rem 1.4rem;border:2px solid}
+  .type-card.t1{background:#eef4ff;border-color:var(--blue)}
+  .type-card.t2{background:#f8f0ff;border-color:var(--purple)}
+  .type-card.t3{background:#fff5f0;border-color:var(--accent)}
+  .type-card.tm{background:#f0fff8;border-color:var(--green)}
+  .type-card h4{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:.3rem}
+  .type-card.t1 h4{color:var(--blue)}.type-card.t2 h4{color:var(--purple)}.type-card.t3 h4{color:var(--accent)}.type-card.tm h4{color:var(--green)}
+  .type-card .type-badge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .5rem;border-radius:3px;margin-bottom:.5rem}
+  .type-card.t1 .type-badge{background:var(--blue);color:#fff}.type-card.t2 .type-badge{background:var(--purple);color:#fff}.type-card.t3 .type-badge{background:var(--accent);color:#fff}.type-card.tm .type-badge{background:var(--green);color:#fff}
+  .type-card .condition{font-size:.83rem;color:var(--ink2);margin-bottom:.4rem}
+  .type-card .structure{font-family:'JetBrains Mono',monospace;font-size:.8rem;background:rgba(0,0,0,.06);padding:.35rem .6rem;border-radius:4px;margin:.4rem 0;line-height:1.5}
+  .type-card .example{font-size:.85rem;font-style:italic;color:var(--ink3);margin-top:.4rem}
+  .type-card .traduction{font-size:.82rem;color:var(--ink3)}
+
+  /* SYNTH TABLE */
+  .synth-table{width:100%;border-collapse:collapse;margin:1rem 0 2rem;font-size:.84rem}
+  .synth-table th{background:var(--blue);color:#fff;padding:.65rem 1rem;text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+  .synth-table td{padding:.75rem 1rem;border-bottom:1px solid var(--border);background:var(--card);vertical-align:middle}
+  .synth-table tr:last-child td{border-bottom:none}
+  .synth-table .ftag{font-family:'JetBrains Mono',monospace;font-size:.76rem;background:var(--bg2);color:var(--blue);font-weight:600;padding:.15rem .5rem;border-radius:3px;white-space:nowrap}
+  .synth-table em{color:var(--ink3);font-style:italic;font-size:.82rem}
+
+  /* FORMATION TABLE */
+  .formation-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.83rem;background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+  .formation-table th{background:var(--ink);color:#f5f2eb;padding:.65rem .9rem;text-align:left;font-size:.73rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .formation-table td{padding:.8rem .9rem;border-bottom:1px solid var(--border);vertical-align:top;color:var(--ink2);line-height:1.5}
+  .formation-table tr:last-child td{border-bottom:none}
+  .formation-table tr:hover td{background:var(--bg2)}
+  .formation-table code{font-family:'JetBrains Mono',monospace;background:var(--bg2);padding:.1rem .35rem;border-radius:3px;font-size:.81rem;color:var(--accent);font-weight:600}
+  .formation-table em{font-style:italic;color:var(--ink3);font-size:.8rem}
+  .formation-table .fl{font-weight:600;color:var(--ink)}
+
+  .tip-box{background:#fffbf0;border:1px solid #e8d080;border-left:4px solid var(--gold);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a4a10;display:flex;gap:.7rem;align-items:flex-start}
+  .warn-box{background:#fff5f0;border:1px solid #f0b090;border-left:4px solid var(--accent);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a2010;display:flex;gap:.7rem}
+  .tip-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+
+  h3.synth-title{font-family:'DM Serif Display',serif;font-size:1.2rem;margin:1.5rem 0 .8rem;color:var(--blue)}
+
+  .exercise-block{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+  .exercise-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:.9rem 1.4rem;display:flex;align-items:center;gap:.8rem}
+  .exercise-header .step-badge{background:var(--ink);color:#f5f2eb;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:3px}
+  .exercise-header h4{font-size:.9rem;font-weight:600}
+  .exercise-body{padding:1.4rem}
+
+  .quiz-item{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--border)}
+  .quiz-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .quiz-item .q-num{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:.3rem}
+  .quiz-item .q-text{font-size:.92rem;color:var(--ink);margin-bottom:.5rem;line-height:1.5}
+  .quiz-item .q-hint{font-size:.78rem;color:var(--ink3);font-style:italic;margin-bottom:.6rem}
+
+  .mcq-options{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.5rem}
+  .mcq-opt{display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;border:2px solid var(--border);border-radius:4px;cursor:pointer;transition:all .2s;font-size:.88rem;color:var(--ink2);background:var(--bg)}
+  .mcq-opt:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+  .mcq-opt.selected{border-color:var(--accent);background:#fff5f2;color:var(--accent)}
+  .mcq-opt.correct{border-color:var(--green);background:#f0fff4;color:var(--green)}
+  .mcq-opt.incorrect{border-color:#c0392b;background:#fff5f5;color:#c0392b}
+
+  .blank-input{font-family:'JetBrains Mono',monospace;font-size:.88rem;border:2px solid var(--border);background:var(--bg);border-radius:4px;padding:.3rem .6rem;min-width:220px;color:var(--ink);outline:none;transition:border-color .2s}
+  .blank-input:focus{border-color:var(--accent)}
+  .blank-input.correct{border-color:var(--green);background:#f0fff4}
+  .blank-input.incorrect{border-color:#c0392b;background:#fff5f5}
+
+  .theme-input{width:100%;border:2px solid var(--border);border-radius:4px;padding:.6rem .8rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--ink);background:var(--bg);resize:vertical;min-height:56px;outline:none;transition:border-color .2s;line-height:1.5}
+  .theme-input:focus{border-color:var(--accent)}
+
+  .feedback{margin-top:.5rem;font-size:.82rem;padding:.4rem .8rem;border-radius:4px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#f0fff4;color:#2a7a4a;border-left:3px solid var(--green)}
+  .feedback.ko{background:#fff5f5;color:#c0392b;border-left:3px solid #c0392b}
+  .feedback .al{font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.3rem;border-radius:4px;font-size:.84rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;border:2px solid var(--border);color:var(--ink2)}
+  .btn-ghost:hover{border-color:var(--ink2);color:var(--ink)}
+  .btn-group{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+
+  .score-block{text-align:center;padding:1.5rem;border-top:1px solid var(--border);display:none}
+  .score-block.show{display:block}
+  .score-number{font-family:'DM Serif Display',serif;font-size:3rem;color:var(--accent);line-height:1}
+  .score-label{font-size:.85rem;color:var(--ink3);margin-top:.3rem}
+  .score-msg{font-size:.92rem;font-weight:600;margin-top:.5rem}
+
+  .divider{border:none;border-top:2px solid var(--border);margin:2.5rem 0}
+  .module-nav{display:flex;justify-content:space-between;margin-top:2.5rem;gap:1rem}
+
+  @media(max-width:600px){.container{padding:1.5rem 1rem 3rem}.hero{padding:2.5rem 1.2rem 2rem}.type-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CPGE Anglais</div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" onclick="showMod('cond1',this)">Type 1</a>
+    <a href="#" class="nav-link" onclick="showMod('cond2',this)">Type 2</a>
+    <a href="#" class="nav-link" onclick="showMod('cond3',this)">Type 3</a>
+    <a href="#" class="nav-link" onclick="showMod('mixed',this)">Mixed</a>
+    <a href="#" class="nav-link" onclick="showMod('subj',this)">Subjonctif</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">Langue · Grammaire</div>
+  <h1>Conditionnel <em>&amp; Subjonctif</em></h1>
+  <p>IF… THEN… WISH… IF ONLY… La clé : identifier la situation — réelle, hypothétique ou impossible — pour choisir la bonne structure.</p>
+</div>
+
+<div class="progress-bar">
+  <span>Progression globale</span>
+  <div class="progress-track"><div class="progress-fill" id="globalProgress"></div></div>
+  <span class="progress-label" id="progressLabel">0%</span>
+</div>
+
+<div class="container">
+
+  <div class="module-tabs">
+    <button class="module-tab active" onclick="showMod('cond1',this)">① Conditionnel Type 1</button>
+    <button class="module-tab" onclick="showMod('cond2',this)">② Type 2</button>
+    <button class="module-tab" onclick="showMod('cond3',this)">③ Type 3</button>
+    <button class="module-tab" onclick="showMod('mixed',this)">④ Mixed Conditionals</button>
+    <button class="module-tab" onclick="showMod('subj',this)">⑤ Subjonctif</button>
+  </div>
+
+  <!-- ═══ MODULE 1 — TYPE 1 ═══════════════════════════════════ -->
+  <div id="mod-cond1" class="module-panel active">
+    <div class="section-header">
+      <div class="eyebrow">Module 1 — Le conditionnel</div>
+      <h2>Type 1 — La condition réelle</h2>
+      <p>La situation est <strong>possible, réaliste, envisageable</strong>. Si cette condition se réalise, la conséquence est probable. On y croit.</p>
+    </div>
+
+    <div class="explain-card blue">
+      <h3><span class="num blue">!</span> Pourquoi on se trompe</h3>
+      <p>L'erreur classique est de mettre WILL dans la subordonnée IF. En anglais, après IF dans le conditionnel de type 1, on utilise le <strong>présent simple</strong> — jamais WILL.</p>
+      <div class="ex">
+        ❌ <em>If it <strong>will rain</strong>, we will stay at home.</em><br>
+        ✅ <em>If it <strong>rains</strong>, we will stay at home.</em> → S'il pleut, nous resterons à la maison.
+      </div>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">1</span> Structure du Type 1</h3>
+      <div class="ex">
+        <strong>IF + présent simple → WILL + base verbale</strong><br><br>
+        <em>If she studies hard, she will pass the exam.</em> → Si elle travaille dur, elle réussira l'examen.<br>
+        <em>If you don't hurry, you will miss the train.</em> → Si tu ne te dépêches pas, tu rateras le train.<br>
+        <em>If they invest now, they'll make a lot of money.</em> → S'ils investissent maintenant, ils gagneront beaucoup d'argent.
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>La subordonnée IF peut aussi venir en deuxième :</strong><br>
+      <em>She will pass the exam if she studies hard.</em> → Pas de virgule quand IF est en deuxième position.<br><br>
+      <strong>WILL peut être remplacé par d'autres modaux</strong> selon la nuance :<br>
+      <em>If you call now, you <strong>might</strong> catch her.</em> (possibilité)<br>
+      <em>If you're tired, you <strong>should</strong> rest.</em> (conseil)</div>
+    </div>
+
+    <h3 class="synth-title">📋 Tableau de synthèse — Type 1</h3>
+    <table class="synth-table">
+      <tr><th>Subordonnée (condition)</th><th>Principale (conséquence)</th><th>Exemple</th></tr>
+      <tr><td>IF + présent simple</td><td><span class="ftag">will / can / may / should + BV</span></td><td><em>If it rains, we will stay at home.</em></td></tr>
+      <tr><td>IF + présent simple</td><td><span class="ftag">will + BV</span></td><td><em>If you help me, I'll finish faster.</em></td></tr>
+      <tr><td>IF + présent simple</td><td><span class="ftag">might + BV</span></td><td><em>If you call now, you might catch her.</em></td></tr>
+      <tr><td>IF + présent simple</td><td><span class="ftag">can + BV</span></td><td><em>If he signs the contract, we can proceed.</em></td></tr>
+    </table>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 1</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Type 1 — Identifier la structure correcte</h4></div>
+      <div class="exercise-body">
+        <div id="ex-cond1-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('cond1')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('cond1')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-cond1-formation"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Compléter les phrases</h4></div>
+      <div class="exercise-body">
+        <div id="ex-cond1-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('cond1')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('cond1')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-cond1-appli"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Thème grammatical</span><h4>Traduire sans aide</h4></div>
+      <div class="exercise-body">
+        <div id="ex-cond1-theme"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="revealTheme('cond1')">Voir les corrections</button>
+          <button class="btn btn-ghost" onclick="resetTheme('cond1')">Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <span></span>
+      <button class="btn btn-primary" onclick="showMod('cond2',document.querySelectorAll('.module-tab')[1])">Suivant : Type 2 →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 2 — TYPE 2 ═══════════════════════════════════ -->
+  <div id="mod-cond2" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 2 — Le conditionnel</div>
+      <h2>Type 2 — La condition hypothétique présente</h2>
+      <p>La situation est <strong>hypothétique, imaginaire, peu probable ou contraire à la réalité présente</strong>. On rêve, on imagine, on suppose — mais ce n'est pas vrai maintenant.</p>
+    </div>
+
+    <div class="explain-card purple">
+      <h3><span class="num purple">!</span> Pourquoi on se trompe</h3>
+      <p>On confond Type 1 et Type 2. La différence : Type 1 = situation réaliste. Type 2 = imaginaire ou contraire au présent. Et l'erreur de conjugaison la plus fréquente : mettre WOULD dans la subordonnée IF.</p>
+      <div class="ex">
+        ❌ <em>If I <strong>would have</strong> more money, I would travel.</em><br>
+        ✅ <em>If I <strong>had</strong> more money, I would travel.</em> → Si j'avais plus d'argent, je voyagerais.
+      </div>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">1</span> Structure du Type 2</h3>
+      <div class="ex">
+        <strong>IF + prétérit → WOULD + base verbale</strong><br><br>
+        <em>If she worked harder, she would get promoted.</em> → Si elle travaillait plus dur, elle serait promue.<br>
+        <em>If I were you, I wouldn't do that.</em> → À ta place, je ne ferais pas ça.<br>
+        <em>If they had more time, they could finish the project.</em> → S'ils avaient plus de temps, ils pourraient finir le projet.
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>IF I WERE vs IF I WAS</strong><br>
+      En anglais soigné (écrit, formel), on utilise <strong>WERE</strong> à toutes les personnes après IF dans le Type 2 :<br>
+      <em>If I <strong>were</strong> rich, I would buy a yacht.</em><br>
+      <em>If she <strong>were</strong> here, she would know what to do.</em><br>
+      WAS est accepté à l'oral informel, mais WERE est attendu à l'écrit.</div>
+    </div>
+
+    <h3 class="synth-title">📋 Tableau de synthèse — Type 2</h3>
+    <table class="synth-table">
+      <tr><th>Subordonnée (condition)</th><th>Principale (conséquence)</th><th>Exemple</th></tr>
+      <tr><td>IF + prétérit</td><td><span class="ftag">would + BV</span></td><td><em>If I had more money, I would travel.</em></td></tr>
+      <tr><td>IF + were (toutes personnes)</td><td><span class="ftag">would + BV</span></td><td><em>If I were you, I wouldn't do that.</em></td></tr>
+      <tr><td>IF + prétérit</td><td><span class="ftag">could + BV</span></td><td><em>If they had more time, they could finish.</em></td></tr>
+      <tr><td>IF + prétérit</td><td><span class="ftag">might + BV</span></td><td><em>If you asked nicely, she might help.</em></td></tr>
+    </table>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 2</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Type 2 — Identifier la structure correcte</h4></div>
+      <div class="exercise-body">
+        <div id="ex-cond2-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('cond2')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('cond2')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-cond2-formation"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Compléter les phrases</h4></div>
+      <div class="exercise-body">
+        <div id="ex-cond2-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('cond2')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('cond2')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-cond2-appli"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Thème grammatical</span><h4>Traduire sans aide</h4></div>
+      <div class="exercise-body">
+        <div id="ex-cond2-theme"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="revealTheme('cond2')">Voir les corrections</button>
+          <button class="btn btn-ghost" onclick="resetTheme('cond2')">Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('cond1',document.querySelectorAll('.module-tab')[0])">← Type 1</button>
+      <button class="btn btn-primary" onclick="showMod('cond3',document.querySelectorAll('.module-tab')[2])">Suivant : Type 3 →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 3 — TYPE 3 ═══════════════════════════════════ -->
+  <div id="mod-cond3" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 3 — Le conditionnel</div>
+      <h2>Type 3 — La condition irréelle passée</h2>
+      <p>La situation passée <strong>ne s'est pas produite</strong>. On imagine ce qui aurait pu se passer si les choses avaient été différentes. C'est le regret, le reproche, la spéculation sur le passé.</p>
+    </div>
+
+    <div class="explain-card orange">
+      <h3><span class="num orange">!</span> Pourquoi on se trompe</h3>
+      <p>La structure est plus longue et on confond les formes. Rappel : dans la subordonnée IF, c'est <strong>HAD + participe passé</strong> (pluperfect). Dans la principale, c'est <strong>WOULD HAVE + participe passé</strong>.</p>
+      <div class="ex">
+        ❌ <em>If she would have studied, she would have passed.</em><br>
+        ✅ <em>If she <strong>had studied</strong>, she <strong>would have passed</strong>.</em> → Si elle avait étudié, elle aurait réussi.
+      </div>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">1</span> Structure du Type 3</h3>
+      <div class="ex">
+        <strong>IF + had + pp → WOULD HAVE + pp</strong><br><br>
+        <em>If he had arrived earlier, he would have caught the train.</em> → S'il était arrivé plus tôt, il aurait pris le train.<br>
+        <em>If we had invested then, we would have made a fortune.</em> → Si nous avions investi à l'époque, nous aurions fait fortune.<br>
+        <em>If she hadn't left so early, she might have met him.</em> → Si elle n'était pas partie si tôt, elle l'aurait peut-être rencontré.
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>WOULD HAVE peut être remplacé par d'autres modaux + have :</strong><br>
+      <em>If she had studied, she <strong>might have</strong> passed.</em> (possibilité)<br>
+      <em>If he had asked, I <strong>could have</strong> helped.</em> (possibilité concrète)<br><br>
+      <strong>L'inversion formelle (sans IF) :</strong><br>
+      <em>Had she studied harder, she would have passed.</em> = même sens, registre plus soutenu.</div>
+    </div>
+
+    <h3 class="synth-title">📋 Tableau de synthèse — Type 3</h3>
+    <table class="synth-table">
+      <tr><th>Subordonnée (condition passée)</th><th>Principale (conséquence passée)</th><th>Exemple</th></tr>
+      <tr><td>IF + had + pp</td><td><span class="ftag">would have + pp</span></td><td><em>If he had left earlier, he would have caught the train.</em></td></tr>
+      <tr><td>IF + had + pp</td><td><span class="ftag">might have + pp</span></td><td><em>If she had stayed, things might have been different.</em></td></tr>
+      <tr><td>IF + had + pp</td><td><span class="ftag">could have + pp</span></td><td><em>If you had asked, I could have helped.</em></td></tr>
+      <tr><td>Had + sujet + pp (inversion)</td><td><span class="ftag">would have + pp</span></td><td><em>Had she known, she would have acted differently.</em></td></tr>
+    </table>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 3</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Type 3 — Identifier la structure correcte</h4></div>
+      <div class="exercise-body">
+        <div id="ex-cond3-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('cond3')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('cond3')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-cond3-formation"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Compléter les phrases</h4></div>
+      <div class="exercise-body">
+        <div id="ex-cond3-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('cond3')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('cond3')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-cond3-appli"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Thème grammatical</span><h4>Traduire sans aide</h4></div>
+      <div class="exercise-body">
+        <div id="ex-cond3-theme"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="revealTheme('cond3')">Voir les corrections</button>
+          <button class="btn btn-ghost" onclick="resetTheme('cond3')">Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('cond2',document.querySelectorAll('.module-tab')[1])">← Type 2</button>
+      <button class="btn btn-primary" onclick="showMod('mixed',document.querySelectorAll('.module-tab')[3])">Suivant : Mixed Conditionals →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 4 — MIXED CONDITIONALS ═══════════════════════ -->
+  <div id="mod-mixed" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 4 — Le conditionnel avancé</div>
+      <h2>Mixed Conditionals</h2>
+      <p>On mélange les temps des deux propositions : la condition peut être passée et la conséquence présente, ou vice versa. C'est ce qui permet d'exprimer des situations complexes proches de la réalité.</p>
+    </div>
+
+    <div class="explain-card green">
+      <h3><span class="num green">1</span> Mixed Type 3→2 : Condition passée, conséquence présente</h3>
+      <p><strong>Quand ?</strong> Quelque chose ne s'est pas produit dans le passé, et les conséquences se font encore sentir maintenant.</p>
+      <div class="ex">
+        <strong>IF + had + pp → WOULD + BV (présent)</strong><br><br>
+        <em>If he had studied law, he would be a lawyer now.</em><br>
+        → S'il avait étudié le droit, il serait avocat maintenant.<br><br>
+        <em>If she hadn't moved abroad, she would still be living here.</em><br>
+        → Si elle n'était pas partie à l'étranger, elle vivrait encore ici.
+      </div>
+    </div>
+
+    <div class="explain-card teal">
+      <h3><span class="num teal">2</span> Mixed Type 2→3 : Condition présente, conséquence passée</h3>
+      <p><strong>Quand ?</strong> Une situation actuelle (imaginaire ou contraire à la réalité) aurait changé quelque chose dans le passé.</p>
+      <div class="ex">
+        <strong>IF + prétérit → WOULD HAVE + pp (passé)</strong><br><br>
+        <em>If I were braver, I would have spoken up at the meeting.</em><br>
+        → Si j'étais plus courageux, j'aurais pris la parole à la réunion.<br><br>
+        <em>If she weren't so stubborn, she would have listened to the doctor.</em><br>
+        → Si elle n'était pas si têtue, elle aurait écouté le médecin.
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Comment identifier un mixed conditional :</strong><br>
+      Cherche si les deux propositions parlent du <em>même moment</em>. Si l'une parle du passé et l'autre du présent → c'est un mixed.<br><br>
+      <em>If he had saved more money (passé) → he would be able to retire now (présent).</em><br>
+      <em>If I were more organised (présent) → I would have finished the project on time (passé).</em></div>
+    </div>
+
+    <h3 class="synth-title">📋 Récapitulatif — Les 4 types</h3>
+    <table class="synth-table">
+      <tr><th>Type</th><th>Subordonnée (IF)</th><th>Principale</th><th>Situation</th></tr>
+      <tr><td><strong>Type 1</strong></td><td><span class="ftag">Présent simple</span></td><td><span class="ftag">will + BV</span></td><td><em>Réelle, possible → If it rains, I'll stay in.</em></td></tr>
+      <tr><td><strong>Type 2</strong></td><td><span class="ftag">Prétérit / were</span></td><td><span class="ftag">would + BV</span></td><td><em>Hypothétique présent → If I were rich, I would travel.</em></td></tr>
+      <tr><td><strong>Type 3</strong></td><td><span class="ftag">had + pp</span></td><td><span class="ftag">would have + pp</span></td><td><em>Irréel passé → If she had studied, she would have passed.</em></td></tr>
+      <tr><td><strong>Mixed 3→2</strong></td><td><span class="ftag">had + pp</span></td><td><span class="ftag">would + BV</span></td><td><em>Passé → présent → If he had studied law, he'd be a lawyer now.</em></td></tr>
+      <tr><td><strong>Mixed 2→3</strong></td><td><span class="ftag">Prétérit / were</span></td><td><span class="ftag">would have + pp</span></td><td><em>Présent → passé → If I were braver, I would have spoken up.</em></td></tr>
+    </table>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 4</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Identifier le type de conditionnel</h4></div>
+      <div class="exercise-body">
+        <div id="ex-mixed-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('mixed')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('mixed')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-mixed-formation"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Compléter avec la bonne forme</h4></div>
+      <div class="exercise-body">
+        <div id="ex-mixed-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('mixed')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('mixed')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-mixed-appli"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Thème grammatical</span><h4>Traduire sans aide</h4></div>
+      <div class="exercise-body">
+        <div id="ex-mixed-theme"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="revealTheme('mixed')">Voir les corrections</button>
+          <button class="btn btn-ghost" onclick="resetTheme('mixed')">Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('cond3',document.querySelectorAll('.module-tab')[2])">← Type 3</button>
+      <button class="btn btn-primary" onclick="showMod('subj',document.querySelectorAll('.module-tab')[4])">Suivant : Subjonctif →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 5 — SUBJONCTIF ════════════════════════════════ -->
+  <div id="mod-subj" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 5 — Le subjonctif et ses équivalents</div>
+      <h2>WISH, IF ONLY, IT'S TIME…</h2>
+      <p>L'anglais n'a pas de subjonctif aussi développé qu'en français. Il utilise des <strong>structures figées</strong> pour exprimer le regret, le désir, l'irréel. Chacune a ses règles de temps précises.</p>
+    </div>
+
+    <div class="explain-card blue">
+      <h3><span class="num blue">1</span> WISH + prétérit — Regret sur le présent</h3>
+      <p><strong>Quand ?</strong> On regrette quelque chose qui est vrai maintenant mais qu'on aimerait changer.</p>
+      <div class="ex">
+        <strong>WISH + sujet + prétérit / were</strong><br><br>
+        <em>I wish I <strong>had</strong> more time.</em> → Je regrette de ne pas avoir plus de temps. (j'en manque maintenant)<br>
+        <em>She wishes she <strong>were</strong> taller.</em> → Elle aimerait être plus grande. (elle ne l'est pas)<br>
+        <em>I wish it <strong>weren't</strong> so cold.</em> → J'aimerais qu'il ne fasse pas si froid.
+      </div>
+    </div>
+
+    <div class="explain-card purple">
+      <h3><span class="num purple">2</span> WISH + had + pp — Regret sur le passé</h3>
+      <p><strong>Quand ?</strong> On regrette quelque chose qui s'est passé (ou ne s'est pas passé) dans le passé. Il est trop tard.</p>
+      <div class="ex">
+        <strong>WISH + sujet + had + participe passé</strong><br><br>
+        <em>I wish I <strong>had studied</strong> harder.</em> → J'aurais dû travailler plus dur. (maintenant c'est trop tard)<br>
+        <em>She wishes she <strong>hadn't said</strong> that.</em> → Elle regrette d'avoir dit ça.<br>
+        <em>They wish they <strong>had invested</strong> earlier.</em> → Ils regrettent de ne pas avoir investi plus tôt.
+      </div>
+    </div>
+
+    <div class="explain-card orange">
+      <h3><span class="num orange">3</span> WISH + would — Souhait de changement (agacement)</h3>
+      <p><strong>Quand ?</strong> On exprime l'impatience, l'agacement, ou un souhait que quelqu'un change de comportement.</p>
+      <div class="ex">
+        <strong>WISH + sujet + would + BV</strong><br><br>
+        <em>I wish you <strong>would stop</strong> complaining.</em> → J'aimerais vraiment que tu arrêtes de te plaindre.<br>
+        <em>She wishes he <strong>would call</strong> more often.</em> → Elle aimerait qu'il appelle plus souvent.<br>
+        <em>I wish it <strong>would stop</strong> raining.</em> → J'aimerais que la pluie s'arrête.
+      </div>
+    </div>
+
+    <div class="explain-card green">
+      <h3><span class="num green">4</span> IF ONLY — WISH renforcé</h3>
+      <p><strong>Quand ?</strong> Même sens que WISH, mais plus fort émotionnellement. On insiste sur le regret ou le désir.</p>
+      <div class="ex">
+        <em>If only I <strong>had</strong> more time!</em> → Si seulement j'avais plus de temps !<br>
+        <em>If only she <strong>hadn't left</strong>!</em> → Si seulement elle n'était pas partie !<br>
+        <em>If only he <strong>would listen</strong>!</em> → Si seulement il voulait bien écouter !
+      </div>
+    </div>
+
+    <div class="explain-card teal">
+      <h3><span class="num teal">5</span> IT'S TIME + prétérit — Il est temps de</h3>
+      <p><strong>Quand ?</strong> On exprime qu'une action devrait se produire maintenant, et qu'on a trop attendu.</p>
+      <div class="ex">
+        <strong>IT'S TIME + sujet + prétérit</strong><br><br>
+        <em>It's time you <strong>went</strong> to bed.</em> → Il est temps que tu ailles te coucher. (tu aurais dû y être déjà)<br>
+        <em>It's high time the government <strong>acted</strong>.</em> → Il est grand temps que le gouvernement agisse.<br>
+        <em>It's about time they <strong>told</strong> the truth.</em> → Il serait temps qu'ils disent la vérité.
+      </div>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">6</span> Autres structures à connaître</h3>
+      <div class="ex">
+        <strong>I WOULD RATHER + sujet + prétérit</strong> (préférence)<br>
+        <em>I would rather you <strong>didn't</strong> smoke in here.</em> → Je préférerais que tu ne fumes pas ici.<br><br>
+        <strong>AS IF / AS THOUGH + prétérit ou had + pp</strong> (comparaison irréelle)<br>
+        <em>He talks as if he <strong>knew</strong> everything.</em> → Il parle comme s'il savait tout.<br>
+        <em>She looked as though she <strong>had seen</strong> a ghost.</em> → Elle avait l'air d'avoir vu un fantôme.
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>La logique des temps avec WISH — même règle que les conditionnels :</strong><br>
+      Regret sur le présent → prétérit (comme le Type 2)<br>
+      Regret sur le passé → had + pp (comme le Type 3)<br>
+      Souhait de changement → would + BV<br><br>
+      <em>I wish I <strong>knew</strong> the answer.</em> (présent — je ne sais pas)<br>
+      <em>I wish I <strong>had known</strong> earlier.</em> (passé — je ne savais pas)</div>
+    </div>
+
+    <h3 class="synth-title">📋 Tableau de synthèse — Subjonctif et équivalents</h3>
+    <table class="synth-table">
+      <tr><th>Structure</th><th>Temps</th><th>Exemple</th><th>Traduction</th></tr>
+      <tr><td><span class="ftag">WISH + prétérit</span></td><td>Regret présent</td><td><em>I wish I had more time.</em></td><td>J'aimerais avoir plus de temps.</td></tr>
+      <tr><td><span class="ftag">WISH + had + pp</span></td><td>Regret passé</td><td><em>I wish I had studied harder.</em></td><td>J'aurais dû travailler plus dur.</td></tr>
+      <tr><td><span class="ftag">WISH + would + BV</span></td><td>Souhait/agacement</td><td><em>I wish you would stop complaining.</em></td><td>J'aimerais que tu arrêtes de te plaindre.</td></tr>
+      <tr><td><span class="ftag">IF ONLY + prétérit</span></td><td>Regret présent (fort)</td><td><em>If only I had more time!</em></td><td>Si seulement j'avais plus de temps !</td></tr>
+      <tr><td><span class="ftag">IF ONLY + had + pp</span></td><td>Regret passé (fort)</td><td><em>If only she hadn't left!</em></td><td>Si seulement elle n'était pas partie !</td></tr>
+      <tr><td><span class="ftag">IT'S TIME + prétérit</span></td><td>Il est temps de</td><td><em>It's time you went to bed.</em></td><td>Il est temps que tu ailles te coucher.</td></tr>
+      <tr><td><span class="ftag">WOULD RATHER + prétérit</span></td><td>Préférence</td><td><em>I'd rather you didn't smoke here.</em></td><td>Je préférerais que tu ne fumes pas ici.</td></tr>
+      <tr><td><span class="ftag">AS IF / AS THOUGH + prétérit</span></td><td>Comparaison irréelle</td><td><em>He talks as if he knew everything.</em></td><td>Il parle comme s'il savait tout.</td></tr>
+    </table>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 5</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Choisir la bonne structure</h4></div>
+      <div class="exercise-body">
+        <div id="ex-subj-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('subj')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('subj')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-subj-formation"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Compléter les phrases</h4></div>
+      <div class="exercise-body">
+        <div id="ex-subj-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('subj')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('subj')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-subj-appli"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Thème grammatical</span><h4>Traduire sans aide</h4></div>
+      <div class="exercise-body">
+        <div id="ex-subj-theme"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="revealTheme('subj')">Voir les corrections</button>
+          <button class="btn btn-ghost" onclick="resetTheme('subj')">Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('mixed',document.querySelectorAll('.module-tab')[3])">← Mixed Conditionals</button>
+      <span></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DATA = {
+  cond1: {
+    formation: [
+      {q:"Laquelle est correcte (Type 1) ?", opts:["If it will rain, we will stay at home.","If it rains, we will stay at home.","If it would rain, we stayed at home.","If it rained, we will stay at home."], ans:1},
+      {q:"« Si tu ne te dépêches pas, tu rateras le train. » →", opts:["If you don't hurry, you would miss the train.","If you wouldn't hurry, you will miss the train.","If you don't hurry, you will miss the train.","If you don't hurry, you miss the train."], ans:2},
+      {q:"Dans le Type 1, après IF on utilise :", opts:["WILL + BV","Le prétérit","Le présent simple","HAD + pp"], ans:2},
+      {q:"Laquelle est INCORRECTE ?", opts:["If she studies hard, she will pass.","If they invest now, they'll make money.","If you will call me, I'll explain.","If he signs the contract, we can proceed."], ans:2},
+      {q:"« S'il fait beau, nous irons à la plage. » →", opts:["If the weather is nice, we will go to the beach.","If the weather will be nice, we will go to the beach.","If the weather was nice, we would go to the beach.","If the weather is nice, we go to the beach."], ans:0},
+      {q:"Peut-on remplacer WILL par un autre modal dans la principale ?", opts:["Non, c'est toujours WILL","Oui, on peut utiliser MIGHT, CAN, SHOULD selon la nuance","Non, la structure est figée","Oui, mais seulement avec COULD"], ans:1},
+    ],
+    appli: [
+      {fr:"If she (study) hard, she will pass the exam.", hint:"Type 1 — condition réelle, subordonnée IF", ans:"studies", accept:["studies"]},
+      {fr:"If it (rain), we will cancel the picnic.", hint:"Type 1 — présent simple après IF", ans:"rains", accept:["rains"]},
+      {fr:"You will miss the bus if you (not / hurry).", hint:"Type 1 — IF en deuxième position", ans:"don't hurry", accept:["don't hurry","do not hurry"]},
+      {fr:"If he (sign) the contract, we can proceed.", hint:"Type 1 — principal avec CAN", ans:"signs", accept:["signs"]},
+      {fr:"If they (not / arrive) on time, we will start without them.", hint:"Type 1 — forme négative dans IF", ans:"don't arrive", accept:["don't arrive","do not arrive"]},
+      {fr:"If you call now, you (might / catch) her.", hint:"Type 1 — MIGHT dans la principale", ans:"might catch", accept:["might catch"]},
+      {fr:"She will be upset if he (forget) her birthday.", hint:"Type 1 — IF en deuxième position", ans:"forgets", accept:["forgets"]},
+      {fr:"If the government (not / act), the situation will worsen.", hint:"Type 1 — condition réelle et urgente", ans:"doesn't act", accept:["doesn't act","does not act"]},
+    ],
+    theme: [
+      {fr:"Si tu étudies régulièrement, tu réussiras.", ans:"If you study regularly, you will succeed."},
+      {fr:"Si elle part maintenant, elle attrapera le dernier train.", ans:"If she leaves now, she will catch the last train."},
+      {fr:"Tu seras en retard si tu ne te lèves pas.", ans:"You will be late if you don't get up."},
+      {fr:"Si vous investissez maintenant, vous ferez des bénéfices.", ans:"If you invest now, you will make a profit."},
+      {fr:"S'il ne change pas d'attitude, il perdra son emploi.", ans:"If he doesn't change his attitude, he will lose his job."},
+      {fr:"Si tu as faim, il y a de la nourriture dans le frigo.", ans:"If you are hungry, there is food in the fridge."},
+    ]
+  },
+  cond2: {
+    formation: [
+      {q:"Laquelle est correcte (Type 2) ?", opts:["If I would have more money, I would travel.","If I have more money, I will travel.","If I had more money, I would travel.","If I had more money, I will travel."], ans:2},
+      {q:"Dans le Type 2, après IF on utilise :", opts:["Le présent simple","Le prétérit / WERE","HAD + pp","WOULD + BV"], ans:1},
+      {q:"« Si j'étais toi, je ne ferais pas ça. » →", opts:["If I were you, I will not do that.","If I was you, I would not do that.","If I were you, I would not do that.","If I am you, I would not do that."], ans:2},
+      {q:"Dans le Type 2, la principale utilise :", opts:["WILL + BV","HAD + pp","WOULD + BV","WOULD HAVE + pp"], ans:2},
+      {q:"Quelle est la forme correcte de BE après IF dans le Type 2 (registre soutenu) ?", opts:["WAS pour tout le monde","WERE pour tout le monde","IS pour tout le monde","BE pour tout le monde"], ans:1},
+      {q:"Laquelle est INCORRECTE ?", opts:["If she worked harder, she would get promoted.","If I were rich, I would travel the world.","If they would have time, they could finish.","If you asked nicely, she might help."], ans:2},
+    ],
+    appli: [
+      {fr:"If she (work) harder, she would get promoted.", hint:"Type 2 — prétérit après IF", ans:"worked", accept:["worked"]},
+      {fr:"If I (be) you, I wouldn't say that.", hint:"Type 2 — WERE à toutes les personnes", ans:"were", accept:["were","was"]},
+      {fr:"They (could / finish) if they had more time.", hint:"Type 2 — COULD dans la principale", ans:"could finish", accept:["could finish"]},
+      {fr:"If he (not / be) so stubborn, things would be easier.", hint:"Type 2 — forme négative de BE", ans:"weren't", accept:["weren't","wasn't"]},
+      {fr:"She would be happier if she (live) closer to her family.", hint:"Type 2 — prétérit dans IF", ans:"lived", accept:["lived"]},
+      {fr:"What would you do if you (lose) your job tomorrow?", hint:"Type 2 — condition hypothétique", ans:"lost", accept:["lost"]},
+      {fr:"If people (vote) more, democracies would be stronger.", hint:"Type 2 — réalité contraire", ans:"voted", accept:["voted"]},
+      {fr:"If the government (invest) more in education, inequality would decrease.", hint:"Type 2 — condition hypothétique actuelle", ans:"invested", accept:["invested"]},
+    ],
+    theme: [
+      {fr:"Si j'avais plus de temps, je lirais davantage.", ans:"If I had more time, I would read more."},
+      {fr:"À ta place, je lui parlerais directement.", ans:"If I were you, I would speak to him directly."},
+      {fr:"Si elle habitait plus près, on se verrait plus souvent.", ans:"If she lived closer, we would see each other more often."},
+      {fr:"S'il n'était pas si timide, il aurait plus d'amis.", ans:"If he weren't so shy, he would have more friends."},
+      {fr:"Que ferais-tu si tu perdais ton emploi demain ?", ans:"What would you do if you lost your job tomorrow?"},
+      {fr:"Si les gens votaient davantage, les démocraties seraient plus fortes.", ans:"If people voted more, democracies would be stronger."},
+    ]
+  },
+  cond3: {
+    formation: [
+      {q:"Laquelle est correcte (Type 3) ?", opts:["If she would have studied, she would have passed.","If she had studied, she would have passed.","If she studied, she would have passed.","If she had studied, she will have passed."], ans:1},
+      {q:"Dans le Type 3, après IF on utilise :", opts:["Le présent simple","Le prétérit","HAD + participe passé","WOULD + BV"], ans:2},
+      {q:"Dans le Type 3, la principale utilise :", opts:["WILL + BV","WOULD + BV","WOULD HAVE + pp","HAD + pp"], ans:2},
+      {q:"Laquelle est l'inversion formelle correcte ?", opts:["Would she have studied, she had passed.","Had she studied harder, she would have passed.","If had she studied, she would have passed.","She had studied, she would have passed."], ans:1},
+      {q:"« Si nous avions investi, nous aurions fait fortune. » →", opts:["If we invested, we would make a fortune.","If we had invested, we would have made a fortune.","If we would invest, we will have made a fortune.","If we have invested, we would have made a fortune."], ans:1},
+      {q:"Laquelle est INCORRECTE ?", opts:["If he had arrived earlier, he would have caught the train.","If she hadn't left, things might have been different.","If you would have asked, I could have helped.","Had she known, she would have acted differently."], ans:2},
+    ],
+    appli: [
+      {fr:"If he (arrive) earlier, he would have caught the train.", hint:"Type 3 — HAD + pp dans IF", ans:"had arrived", accept:["had arrived"]},
+      {fr:"We (make) a fortune if we had invested then.", hint:"Type 3 — WOULD HAVE + pp dans la principale", ans:"would have made", accept:["would have made"]},
+      {fr:"If she (not / leave) so early, she might have met him.", hint:"Type 3 — forme négative dans IF", ans:"hadn't left", accept:["hadn't left","had not left"]},
+      {fr:"(Had / She / known), she would have acted differently.", hint:"Type 3 — inversion formelle sans IF", ans:"Had she known", accept:["had she known","Had she known"]},
+      {fr:"If he (study) law, he could have become a judge.", hint:"Type 3 — COULD HAVE + pp dans la principale", ans:"had studied", accept:["had studied"]},
+      {fr:"The accident (not / happen) if they had been more careful.", hint:"Type 3 — principale négative", ans:"would not have happened", accept:["would not have happened","wouldn't have happened"]},
+      {fr:"If they (warn) us, we would have been prepared.", hint:"Type 3 — HAD + pp", ans:"had warned", accept:["had warned"]},
+      {fr:"What would you have done if you (be) in her position?", hint:"Type 3 — interrogatif", ans:"had been", accept:["had been"]},
+    ],
+    theme: [
+      {fr:"Si elle avait étudié plus, elle aurait réussi.", ans:"If she had studied more, she would have passed."},
+      {fr:"Si nous étions partis plus tôt, nous aurions évité les embouteillages.", ans:"If we had left earlier, we would have avoided the traffic."},
+      {fr:"S'il avait économisé, il aurait pu acheter une maison.", ans:"If he had saved money, he could have bought a house."},
+      {fr:"Si tu avais écouté, tu n'aurais pas fait cette erreur.", ans:"If you had listened, you wouldn't have made that mistake."},
+      {fr:"Si elle n'était pas partie à l'étranger, sa carrière aurait été différente.", ans:"If she hadn't moved abroad, her career would have been different."},
+      {fr:"Qu'aurait-il fait s'il avait su la vérité ?", ans:"What would he have done if he had known the truth?"},
+    ]
+  },
+  mixed: {
+    formation: [
+      {q:"Quel type est : « If he had studied law, he would be a lawyer now. » ?", opts:["Type 1","Type 2","Type 3","Mixed Type 3→2 (passé → présent)"], ans:3},
+      {q:"Quel type est : « If I were braver, I would have spoken up. » ?", opts:["Type 1","Type 2","Type 3","Mixed Type 2→3 (présent → passé)"], ans:3},
+      {q:"Structure du Mixed Type 3→2 :", opts:["IF + présent / WOULD + BV","IF + had + pp / WOULD + BV","IF + prétérit / WOULD HAVE + pp","IF + had + pp / WOULD HAVE + pp"], ans:1},
+      {q:"Structure du Mixed Type 2→3 :", opts:["IF + présent / WOULD + BV","IF + had + pp / WOULD + BV","IF + prétérit / WOULD HAVE + pp","IF + had + pp / WOULD HAVE + pp"], ans:2},
+      {q:"Laquelle est un Mixed Type 3→2 ?", opts:["If she had saved more, she would be able to retire now.","If she had saved more, she would have been richer.","If she saved more, she would be richer.","If she saves more, she will be richer."], ans:0},
+      {q:"Laquelle est un Mixed Type 2→3 ?", opts:["If he were honest, he would tell the truth.","If he were more careful, he wouldn't have crashed the car.","If he had been careful, he wouldn't have crashed.","If he is careful, he won't crash."], ans:1},
+    ],
+    appli: [
+      {fr:"If he (study) law at university, he would be a lawyer now. [Mixed 3→2]", hint:"IF = passé irréel → HAD + pp", ans:"had studied", accept:["had studied"]},
+      {fr:"If she hadn't moved abroad, she (still / live) here. [Mixed 3→2]", hint:"Principale = présent → WOULD + BV", ans:"would still be living", accept:["would still be living","would still live"]},
+      {fr:"If I (be) more organised, I would have finished on time. [Mixed 2→3]", hint:"IF = présent irréel → prétérit", ans:"were", accept:["were","was"]},
+      {fr:"If she weren't so stubborn, she (listen) to the doctor years ago. [Mixed 2→3]", hint:"Principale = passé → WOULD HAVE + pp", ans:"would have listened", accept:["would have listened"]},
+      {fr:"If he had saved more money, he (be able) to retire now. [Mixed 3→2]", hint:"Principale = résultat présent", ans:"would be able", accept:["would be able"]},
+      {fr:"If they (be) better prepared, they would have won the contract. [Mixed 2→3]", hint:"IF = présent irréel → prétérit", ans:"were", accept:["were","was"]},
+    ],
+    theme: [
+      {fr:"S'il avait étudié le droit, il serait avocat aujourd'hui.", ans:"If he had studied law, he would be a lawyer now."},
+      {fr:"Si elle n'était pas partie, elle vivrait encore ici.", ans:"If she hadn't moved away, she would still be living here."},
+      {fr:"Si j'étais plus courageux, j'aurais pris la parole à la réunion.", ans:"If I were braver, I would have spoken up at the meeting."},
+      {fr:"Si tu étais plus organisé, tu aurais fini le projet à temps.", ans:"If you were more organised, you would have finished the project on time."},
+      {fr:"S'il avait économisé davantage, il pourrait voyager maintenant.", ans:"If he had saved more, he would be able to travel now."},
+      {fr:"Si elle n'était pas si timide, elle aurait postulé pour ce poste.", ans:"If she weren't so shy, she would have applied for that position."},
+    ]
+  },
+  subj: {
+    formation: [
+      {q:"« Je regrette de ne pas avoir plus de temps. » (présent) →", opts:["I wish I have more time.","I wish I would have more time.","I wish I had more time.","I wish I had had more time."], ans:2},
+      {q:"« J'aurais dû travailler plus dur. » (passé) →", opts:["I wish I worked harder.","I wish I had worked harder.","I wish I would work harder.","I wish I work harder."], ans:1},
+      {q:"« J'aimerais que tu arrêtes de te plaindre. » (souhait/agacement) →", opts:["I wish you stopped complaining.","I wish you had stopped complaining.","I wish you would stop complaining.","I wish you stop complaining."], ans:2},
+      {q:"« Il est temps que tu ailles te coucher. » →", opts:["It's time you go to bed.","It's time you will go to bed.","It's time you went to bed.","It's time you have gone to bed."], ans:2},
+      {q:"« Il parle comme s'il savait tout. » →", opts:["He talks as if he knows everything.","He talks as if he knew everything.","He talks as if he had known everything.","He talks as if he would know everything."], ans:1},
+      {q:"« Je préférerais que tu ne fumes pas ici. » →", opts:["I would rather you don't smoke here.","I would rather you didn't smoke here.","I would rather you wouldn't smoke here.","I would rather you hadn't smoked here."], ans:1},
+      {q:"IF ONLY est utilisé pour :", opts:["Exprimer une condition réelle","Renforcer WISH — même sens mais plus fort","Exprimer une autorisation","Poser une question indirecte"], ans:1},
+      {q:"Laquelle est INCORRECTE ?", opts:["I wish it weren't so cold.","If only she hadn't left!","It's high time they acted.","She looked as though she would see a ghost."], ans:3},
+    ],
+    appli: [
+      {fr:"I wish I (know) the answer. [regret présent]", hint:"WISH + prétérit pour le présent", ans:"knew", accept:["knew"]},
+      {fr:"She wishes she (not / say) that. [regret passé]", hint:"WISH + had + pp pour le passé", ans:"hadn't said", accept:["hadn't said","had not said"]},
+      {fr:"I wish you (stop) interrupting me! [agacement]", hint:"WISH + would + BV pour le souhait de changement", ans:"would stop", accept:["would stop"]},
+      {fr:"It's high time the government (act).", hint:"IT'S TIME + prétérit", ans:"acted", accept:["acted"]},
+      {fr:"If only he (listen) to me more often!", hint:"IF ONLY + prétérit pour le présent", ans:"listened", accept:["listened","would listen"]},
+      {fr:"She looked as though she (see) a ghost.", hint:"AS THOUGH + had + pp (passé récent)", ans:"had seen", accept:["had seen"]},
+      {fr:"I would rather you (not / tell) anyone about this.", hint:"WOULD RATHER + prétérit", ans:"didn't tell", accept:["didn't tell","did not tell"]},
+      {fr:"If only they (warn) us earlier! [regret passé]", hint:"IF ONLY + had + pp pour le passé", ans:"had warned", accept:["had warned"]},
+    ],
+    theme: [
+      {fr:"J'aimerais parler plusieurs langues.", ans:"I wish I spoke several languages."},
+      {fr:"Elle regrette de ne pas avoir accepté ce poste.", ans:"She wishes she had accepted that position."},
+      {fr:"J'aimerais vraiment que tu arrêtes de te plaindre.", ans:"I wish you would stop complaining."},
+      {fr:"Il est grand temps que quelqu'un fasse quelque chose.", ans:"It's high time someone did something."},
+      {fr:"Si seulement il avait écouté les conseils de son médecin !", ans:"If only he had listened to his doctor's advice!"},
+      {fr:"Il parle comme s'il était le patron.", ans:"He talks as if he were the boss."},
+      {fr:"Je préférerais que vous ne mentionniez pas ça lors de la réunion.", ans:"I would rather you didn't mention that at the meeting."},
+      {fr:"Si seulement j'avais plus de temps !", ans:"If only I had more time!"},
+    ]
+  }
+};
+
+// ── NAV ──────────────────────────────────────────────────────
+function showMod(mod, triggerEl) {
+  document.querySelectorAll('.module-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.module-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('mod-'+mod).classList.add('active');
+  if(triggerEl){
+    if(triggerEl.classList.contains('module-tab')) triggerEl.classList.add('active');
+    else{ const idx=['cond1','cond2','cond3','mixed','subj'].indexOf(mod); document.querySelectorAll('.module-tab')[idx].classList.add('active'); triggerEl.classList.add('active'); }
+  }
+  return false;
+}
+
+// ── RENDER ───────────────────────────────────────────────────
+function renderFormation(mod){
+  const c=document.getElementById('ex-'+mod+'-formation');
+  if(!c||c.dataset.rendered) return;
+  c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].formation.map((item,i)=>`
+    <div class="quiz-item">
+      <div class="q-num">Question ${i+1}</div>
+      <div class="q-text">${item.q}</div>
+      <div class="mcq-options">${item.opts.map((o,j)=>`<label class="mcq-opt" data-q="${i}" data-opt="${j}" onclick="selectMcq(this)"><span>${o}</span></label>`).join('')}</div>
+      <div class="feedback" id="fb-${mod}-formation-${i}"></div>
+    </div>`).join('');
+}
+
+function renderAppli(mod){
+  const c=document.getElementById('ex-'+mod+'-appli');
+  if(!c||c.dataset.rendered) return;
+  c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].appli.map((item,i)=>`
+    <div class="quiz-item">
+      <div class="q-num">Phrase ${i+1}</div>
+      <div class="q-text">${item.fr}</div>
+      <div class="q-hint">💭 ${item.hint}</div>
+      <input class="blank-input" id="appli-${mod}-${i}" placeholder="ta réponse…" autocomplete="off" spellcheck="false">
+      <div class="feedback" id="fb-${mod}-appli-${i}"></div>
+    </div>`).join('');
+}
+
+function renderTheme(mod){
+  const c=document.getElementById('ex-'+mod+'-theme');
+  if(!c||c.dataset.rendered) return;
+  c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].theme.map((item,i)=>`
+    <div class="quiz-item">
+      <div class="q-num">Phrase ${i+1}</div>
+      <div class="q-text" style="font-style:italic;color:var(--ink2)">${item.fr}</div>
+      <textarea class="theme-input" id="theme-${mod}-${i}" placeholder="Ta traduction…" rows="2"></textarea>
+      <div class="feedback" id="fb-${mod}-theme-${i}"></div>
+    </div>`).join('');
+}
+
+function selectMcq(el){
+  const q=el.dataset.q;
+  document.querySelectorAll(`[data-q="${q}"]`).forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ── CHECK ────────────────────────────────────────────────────
+function checkFormation(mod){
+  const items=DATA[mod].formation; let correct=0;
+  items.forEach((item,i)=>{
+    const opts=document.querySelectorAll(`[data-q="${i}"]`);
+    const fb=document.getElementById('fb-'+mod+'-formation-'+i);
+    let chosen=null;
+    opts.forEach(o=>{if(o.classList.contains('selected')) chosen=parseInt(o.dataset.opt)});
+    opts.forEach(o=>o.classList.remove('correct','incorrect'));
+    if(chosen===null){fb.className='feedback show ko';fb.innerHTML='Sélectionne une réponse.';return}
+    if(chosen===item.ans){opts[chosen].classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{opts[chosen].classList.add('incorrect');opts[item.ans].classList.add('correct');fb.className='feedback show ko';fb.innerHTML=`✗ Réponse correcte : <span class="al">${item.opts[item.ans]}</span>`}
+  });
+  showScore('score-'+mod+'-formation',correct,items.length); updateProgress();
+}
+
+function checkAppli(mod){
+  const items=DATA[mod].appli; let correct=0;
+  items.forEach((item,i)=>{
+    const input=document.getElementById('appli-'+mod+'-'+i);
+    const fb=document.getElementById('fb-'+mod+'-appli-'+i);
+    const val=input.value.trim().toLowerCase().replace(/['']/g,"'");
+    const ok=item.accept.some(a=>val===a.toLowerCase().replace(/['']/g,"'")||val.includes(a.toLowerCase().replace(/['']/g,"'")));
+    if(ok){input.className='blank-input correct';fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{input.className='blank-input incorrect';fb.className='feedback show ko';fb.innerHTML=`✗ Réponse attendue : <span class="al">${item.ans}</span>`}
+  });
+  showScore('score-'+mod+'-appli',correct,items.length); updateProgress();
+}
+
+function revealTheme(mod){
+  DATA[mod].theme.forEach((item,i)=>{
+    const fb=document.getElementById('fb-'+mod+'-theme-'+i);
+    fb.className='feedback show ok';
+    fb.innerHTML=`<span class="al">Correction :</span> ${item.ans}`;
+  });
+}
+
+function resetFormation(mod){const c=document.getElementById('ex-'+mod+'-formation');c.dataset.rendered='';renderFormation(mod);document.getElementById('score-'+mod+'-formation').className='score-block'}
+function resetAppli(mod){const c=document.getElementById('ex-'+mod+'-appli');c.dataset.rendered='';renderAppli(mod);document.getElementById('score-'+mod+'-appli').className='score-block'}
+function resetTheme(mod){const c=document.getElementById('ex-'+mod+'-theme');c.dataset.rendered='';renderTheme(mod)}
+
+function showScore(id,correct,total){
+  const el=document.getElementById(id);
+  const pct=Math.round(correct/total*100);
+  const msg=pct>=80?'🎉 Excellent ! Continue comme ça.':pct>=60?'👍 Pas mal ! Revois les erreurs.':'💪 Relis le cours et recommence.';
+  el.className='score-block show';
+  el.innerHTML=`<div class="score-number">${correct}/${total}</div><div class="score-label">${pct}% de bonnes réponses</div><div class="score-msg">${msg}</div>`;
+}
+
+function updateProgress(){
+  const ok=document.querySelectorAll('.feedback.ok').length;
+  const total=Object.values(DATA).reduce((s,m)=>s+(m.formation?.length||0)+(m.appli?.length||0)+(m.theme?.length||0),0);
+  const pct=Math.min(100,Math.round(ok/total*100));
+  document.getElementById('globalProgress').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=pct+'%';
+}
+
+window.onload=function(){
+  ['cond1','cond2','cond3','mixed','subj'].forEach(mod=>{
+    renderFormation(mod);renderAppli(mod);renderTheme(mod);
+  });
+};
+</script>
+</body>
+</html>
